@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: verdict-config, namespace: idea-validator }
+data:
+  T_GO: "70"
+  T_NO: "50"
+  FLOOR: "1.5"
