@@ -1,0 +1,7 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"trace_record","type":"object",
+ "required":["run_id","step_id","agent","kind","ts"],
+ "properties":{"run_id":{"type":"string"},"step_id":{"type":"integer"},"parent_step":{"type":["integer","null"]},
+ "agent":{"type":"string"},"kind":{"enum":["tool_call","llm_call","decision"]},"tool":{"type":"string"},
+ "input":{},"output":{},"tokens_in":{"type":"integer"},"tokens_out":{"type":"integer"},"cost_usd":{"type":"number"},
+ "latency_ms":{"type":"integer"},"retries":{"type":"integer"},"model":{"type":"string"},"cache_hit":{"type":"boolean"},
+ "error":{"type":["string","null"]},"ts":{"type":"string"}}}

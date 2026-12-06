@@ -1,0 +1,19 @@
+dimension: demand_pain
+version: 1
+scale: 0-5
+anchors:
+  5: "Five or more independent sources on 2+ platforms show the same recurring problem, with growth in the last 6 months."
+  4: "Four sources on 2+ platforms show recurring pain with moderate recent activity."
+  3: "Two or three sources show the problem, no clear growth."
+  2: "Two weak mentions on a single platform."
+  1: "A single weak or old mention."
+  0: "No evidence of the problem."
+features: [n_sources, n_platforms, complaint_count, trend_growth]
+output_schema: [score, confidence, evidence_ids, reason]
+examples:
+  - input: "5 HN/GitHub threads complaining about slow Notion CSV exports in 2026"
+    expected: { score: 5, evidence_ids: ["card_1#c0", "card_2#c0"] }
+  - input: "3 GitHub issues asking for lab autograder feedback"
+    expected: { score: 3, evidence_ids: ["card_10#c0"] }
+  - input: "1 blog comment from 2023"
+    expected: { score: 1, evidence_ids: ["card_99#c0"] }

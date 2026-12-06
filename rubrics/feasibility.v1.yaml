@@ -1,0 +1,17 @@
+dimension: feasibility
+version: 1
+scale: 0-5
+anchors:
+  5: "Fits comfortably within 60% of student's available hours and existing skills/compute."
+  4: "Fits within available hours with a 20% buffer; minor new library learning."
+  3: "Tight fit (85-100% of available hours); requires learning one new stack."
+  2: "Slightly over available hours or requires paid GPU/API beyond laptop tier."
+  1: "Significantly exceeds available hours or team size."
+  0: "Impossible within semester timeframe or compute constraints."
+features: [available_hours, estimated_hours, hours_gap, skill_overlap]
+output_schema: [score, confidence, evidence_ids, reason]
+examples:
+  - input: "80h estimated vs 240h available (2 students, 10h/wk, 12 wks), Python/React match"
+    expected: { score: 5, evidence_ids: ["card_1#c0"] }
+  - input: "180h estimated vs 60h available (solo student, 5h/wk, 12 wks)"
+    expected: { score: 1, evidence_ids: ["card_2#c0"] }

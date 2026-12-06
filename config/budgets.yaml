@@ -1,0 +1,5 @@
+max_tokens_per_run: 50000
+max_pages_per_run: 30
+max_steps_per_run: 60
+max_cost_usd_per_run: 0.50
+debate_rounds: 3
