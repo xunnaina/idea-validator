@@ -1,0 +1,19 @@
+dimension: competition
+version: 1
+scale: 0-5 # higher means fewer/weaker competitors (better for student)
+anchors:
+  5: "No direct competitors in KB; only manual spreadsheets or ad-hoc scripts."
+  4: "One or two small or unmaintained tools with clear user complaints."
+  3: "Two to three niche competitors, none dominating student/target segment."
+  2: "Several active startups with funding, but slow or expensive for target users."
+  1: "Crowded market with well-funded incumbents and free tiers."
+  0: "Saturated commodity market with dominant platform native features."
+features: [competitor_count, avg_funding_usd, saturated_niche_flag]
+output_schema: [score, confidence, evidence_ids, reason]
+examples:
+  - input: "No dedicated tool found; users share bash scripts on HN"
+    expected: { score: 5, evidence_ids: ["card_3#c0"] }
+  - input: "2 small open-source repos, last updated 18 months ago"
+    expected: { score: 4, evidence_ids: ["card_14#c0"] }
+  - input: "5 YC-backed companies with >$5M seed rounds"
+    expected: { score: 1, evidence_ids: ["card_22#c0"] }

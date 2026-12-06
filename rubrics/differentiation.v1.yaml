@@ -1,0 +1,17 @@
+dimension: differentiation
+version: 1
+scale: 0-5
+anchors:
+  5: "Clear, verified gap in existing products backed by 3+ user complaints."
+  4: "Distinct workflow or target-user wedge not served by incumbents."
+  3: "Meaningful UX or integration improvement over existing tools."
+  2: "Minor feature twist on an existing product."
+  1: "Nearly identical to an existing product with cosmetic changes."
+  0: "Exact clone of an existing product for the same user."
+features: [has_clear_gap, complaint_match_count, similarity_to_top_card]
+output_schema: [score, confidence, evidence_ids, reason]
+examples:
+  - input: "Existing tools lack offline CLI mode requested in 4 GitHub issues"
+    expected: { score: 5, evidence_ids: ["card_5#c0", "card_6#c0"] }
+  - input: "Same features as ExistingApp with a darker theme"
+    expected: { score: 1, evidence_ids: ["card_8#c0"] }

@@ -1,0 +1,6 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"idea_card","type":"object",
+ "required":["id","name","summary","source","url","text"],
+ "properties":{"id":{"type":"string"},"name":{"type":"string"},"summary":{"type":"string"},
+ "problem":{"type":"string"},"customer":{"type":"string"},"niche_tags":{"type":"array","items":{"type":"string"}},
+ "stage":{"type":"string"},"funding_usd":{"type":"number"},"source":{"type":"string"},"url":{"type":"string"},
+ "published_at":{"type":"string"},"fetched_at":{"type":"string"},"text":{"type":"string"}}}

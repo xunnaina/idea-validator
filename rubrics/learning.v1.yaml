@@ -1,0 +1,17 @@
+dimension: learning
+version: 1
+scale: 0-5
+anchors:
+  5: "Teaches high-demand architecture (K8s, RAG, CI/CD, ML) and produces a strong CV artifact."
+  4: "Builds solid full-stack or data engineering skills aligned with student interests."
+  3: "Good practice on familiar stack with moderate portfolio value."
+  2: "Mostly repetitive CRUD with little new technical depth."
+  1: "Trivial script or no-code glue with minimal learning."
+  0: "No alignment with student's learning goals."
+features: [skill_growth_count, interest_match, artifact_complexity]
+output_schema: [score, confidence, evidence_ids, reason]
+examples:
+  - input: "Multi-agent K8s + RAG system for CS student targeting ML/Platform roles"
+    expected: { score: 5, evidence_ids: ["card_1#c0"] }
+  - input: "Static landing page"
+    expected: { score: 1, evidence_ids: ["card_7#c0"] }

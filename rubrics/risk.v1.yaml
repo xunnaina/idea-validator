@@ -1,0 +1,17 @@
+dimension: risk
+version: 1
+scale: 0-5 # higher means lower risk (better for student)
+anchors:
+  5: "No legal, privacy, safety, or fragile third-party API dependency."
+  4: "Minor API rate-limit dependency; uses official public APIs only."
+  3: "Moderate dependency on one platform API or terms-of-service review needed."
+  2: "Handles sensitive user data requiring strict encryption and consent."
+  1: "High legal/scraping/ToS risk or unverified safety implications."
+  0: "Hard blocker: HIPAA/medical diagnosis, auth bypass, or illegal data collection."
+features: [risk_blocker, api_dependency_count, sensitive_data_flag]
+output_schema: [score, confidence, evidence_ids, reason]
+examples:
+  - input: "Uses official GitHub REST API and local SQLite"
+    expected: { score: 5, evidence_ids: ["card_4#c0"] }
+  - input: "Requires automated scraping behind login walls"
+    expected: { score: 0, evidence_ids: ["card_9#c0"] }
