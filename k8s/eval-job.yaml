@@ -1,0 +1,9 @@
+apiVersion: batch/v1
+kind: Job
+metadata: { name: eval, namespace: idea-validator }
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - { name: eval, image: registry/evaluation:CHANGEME }
