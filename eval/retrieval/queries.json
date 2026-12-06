@@ -1,0 +1,22 @@
+[
+  {"query": "ci-monorepo-optimizer slow CI pipelines", "expected_name": "ci-monorepo-optimizer"},
+  {"query": "slide-to-anki lecture slides flashcards", "expected_name": "slide-to-anki"},
+  {"query": "fast-table-exporter CSV PDF timeout", "expected_name": "fast-table-exporter"},
+  {"query": "k8s-policy-gen Kubernetes NetworkPolicies", "expected_name": "k8s-policy-gen"},
+  {"query": "clinic-sms-lite offline appointment reminders", "expected_name": "clinic-sms-lite"},
+  {"query": "receipt-ledger-cli tax deductions bank statements", "expected_name": "receipt-ledger-cli"},
+  {"query": "agent-trace-replay multi-agent trace replay", "expected_name": "agent-trace-replay"},
+  {"query": "issue-dedupe-bot triage duplicate GitHub issues", "expected_name": "issue-dedupe-bot"},
+  {"query": "auto-lab-rubric university lab graders", "expected_name": "auto-lab-rubric"},
+  {"query": "pr-context-digest Slack threads PR comments", "expected_name": "pr-context-digest"},
+  {"query": "monorepo CI/CD pipelines are too slow", "expected_name": "ci-monorepo-optimizer"},
+  {"query": "spaced-repetition flashcards from lectures", "expected_name": "slide-to-anki"},
+  {"query": "workspace tables export timeout", "expected_name": "fast-table-exporter"},
+  {"query": "boilerplate NetworkPolicies generator", "expected_name": "k8s-policy-gen"},
+  {"query": "small clinics appointment reminders", "expected_name": "clinic-sms-lite"},
+  {"query": "freelancers tax deductions ledger", "expected_name": "receipt-ledger-cli"},
+  {"query": "LLM workflows fail silently trace", "expected_name": "agent-trace-replay"},
+  {"query": "open-source maintainers duplicate issues", "expected_name": "issue-dedupe-bot"},
+  {"query": "checking formatting and unit tests lab", "expected_name": "auto-lab-rubric"},
+  {"query": "remote teams context Slack PR", "expected_name": "pr-context-digest"}
+]
