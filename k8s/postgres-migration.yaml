@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: postgres-migration
+  namespace: idea-validator
+spec:
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migration
+          image: postgres:16
+          command: ["psql"]
+          args:
+            - "-c"
+            - "CREATE TABLE IF NOT EXISTS profiles (user_id text PRIMARY KEY, data jsonb NOT NULL, profile_version integer NOT NULL DEFAULT 1); CREATE TABLE IF NOT EXISTS ideas (idea_id text PRIMARY KEY, user_id text NOT NULL, title text NOT NULL, latest_version integer NOT NULL DEFAULT 1, latest_verdict text, latest_score double precision); CREATE TABLE IF NOT EXISTS idea_versions (idea_id text NOT NULL, version integer NOT NULL, verdict jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (idea_id, version));"

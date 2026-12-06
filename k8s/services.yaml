@@ -1,0 +1,340 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: gateway, namespace: idea-validator }
+spec:
+  replicas: 2
+  strategy: { type: RollingUpdate, rollingUpdate: { maxUnavailable: 0, maxSurge: 1 } }
+  selector: { matchLabels: { app: gateway } }
+  template:
+    metadata: { labels: { app: gateway } }
+    spec:
+      containers:
+        - name: gateway
+          image: registry/gateway:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 500m, memory: 256Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: gateway, namespace: idea-validator }
+spec:
+  selector: { app: gateway }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: gateway-hpa, namespace: idea-validator }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: gateway }
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: ui, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: ui } }
+  template:
+    metadata: { labels: { app: ui } }
+    spec:
+      containers:
+        - name: ui
+          image: registry/ui:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          env: [{ name: API_BASE_URL, value: "/api" }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { cpu: 200m, memory: 128Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: ui, namespace: idea-validator }
+spec:
+  selector: { app: ui }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: profile, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: profile } }
+  template:
+    metadata: { labels: { app: profile } }
+    spec:
+      containers:
+        - name: profile
+          image: registry/profile:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 300m, memory: 256Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: profile, namespace: idea-validator }
+spec:
+  selector: { app: profile }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: orchestrator, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: orchestrator } }
+  template:
+    metadata: { labels: { app: orchestrator } }
+    spec:
+      containers:
+        - name: orchestrator
+          image: registry/orchestrator:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 500m, memory: 256Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: orchestrator, namespace: idea-validator }
+spec:
+  selector: { app: orchestrator }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: tools, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: tools } }
+  template:
+    metadata: { labels: { app: tools } }
+    spec:
+      containers:
+        - name: tools
+          image: registry/tools:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 300m, memory: 256Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: tools, namespace: idea-validator }
+spec:
+  selector: { app: tools }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: kb, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: kb } }
+  template:
+    metadata: { labels: { app: kb } }
+    spec:
+      containers:
+        - name: kb
+          image: registry/kb:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 150m, memory: 256Mi }, limits: { cpu: 500m, memory: 512Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: kb, namespace: idea-validator }
+spec:
+  selector: { app: kb }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: scouts, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: scouts } }
+  template:
+    metadata: { labels: { app: scouts } }
+    spec:
+      containers:
+        - name: scouts
+          image: registry/scouts:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { cpu: 200m, memory: 128Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: scouts, namespace: idea-validator }
+spec:
+  selector: { app: scouts }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: analyst, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: analyst } }
+  template:
+    metadata: { labels: { app: analyst } }
+    spec:
+      containers:
+        - name: analyst
+          image: registry/analyst:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 300m, memory: 256Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: analyst, namespace: idea-validator }
+spec:
+  selector: { app: analyst }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: ideation, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: ideation } }
+  template:
+    metadata: { labels: { app: ideation } }
+    spec:
+      containers:
+        - name: ideation
+          image: registry/ideation:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 300m, memory: 256Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: ideation, namespace: idea-validator }
+spec:
+  selector: { app: ideation }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: validators, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: validators } }
+  template:
+    metadata: { labels: { app: validators } }
+    spec:
+      containers:
+        - name: validators
+          image: registry/validators:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 400m, memory: 256Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: validators, namespace: idea-validator }
+spec:
+  selector: { app: validators }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: scorer, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: scorer } }
+  template:
+    metadata: { labels: { app: scorer } }
+    spec:
+      containers:
+        - name: scorer
+          image: registry/scorer:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 250m, memory: 512Mi }, limits: { cpu: 1000m, memory: 1Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: scorer, namespace: idea-validator }
+spec:
+  selector: { app: scorer }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: critic, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: critic } }
+  template:
+    metadata: { labels: { app: critic } }
+    spec:
+      containers:
+        - name: critic
+          image: registry/critic:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { cpu: 200m, memory: 128Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: critic, namespace: idea-validator }
+spec:
+  selector: { app: critic }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: agentops, namespace: idea-validator }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: agentops } }
+  template:
+    metadata: { labels: { app: agentops } }
+    spec:
+      containers:
+        - name: agentops
+          image: registry/agentops:CHANGEME
+          ports: [{ containerPort: 8000 }]
+          readinessProbe: { httpGet: { path: /ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /health, port: 8000 } }
+          resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { cpu: 300m, memory: 256Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: agentops, namespace: idea-validator }
+spec:
+  selector: { app: agentops }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata: { name: idea-validator-ingress, namespace: idea-validator }
+spec:
+  rules:
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: { name: gateway, port: { number: 80 } }
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: ui, port: { number: 80 } }

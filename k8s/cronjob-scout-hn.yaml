@@ -1,0 +1,12 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata: { name: scout-hn, namespace: idea-validator }
+spec:
+  schedule: "0 */6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - { name: scout, image: registry/scouts:CHANGEME, args: ["--source", "hn"] }

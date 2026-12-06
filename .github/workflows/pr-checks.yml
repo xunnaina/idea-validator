@@ -1,0 +1,32 @@
+name: pr-checks
+on: pull_request
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-dev.txt pyyaml
+      - run: ruff check .
+      - run: mypy services
+      - run: |
+          for svc in verdict profile tools kb scouts analyst ideation validators scorer critic agentops orchestrator gateway ui; do
+            echo "=== Testing $svc ==="
+            (cd services/$svc && pytest -q)
+          done
+      - run: pytest eval/retrieval -q
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t gateway:${{ github.sha }} services/gateway
+      - uses: aquasecurity/trivy-action@0.24.0
+        with: { image-ref: "gateway:${{ github.sha }}", exit-code: "1", severity: "CRITICAL" }
+  k8s-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sL https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz | tar xz
+          ./kubeconform -summary k8s/
